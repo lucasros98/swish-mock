@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { createMockServer } from "./server";
 import {
   parseCliArgs,
@@ -17,8 +19,9 @@ if (flags.wantsHelp) {
 }
 
 if (flags.wantsVersion) {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const pkg = require("../package.json") as { version: string };
+  const pkg = JSON.parse(
+    readFileSync(join(__dirname, "..", "package.json"), "utf8"),
+  ) as { version: string };
   process.stdout.write(`${pkg.version}\n`);
   process.exit(0);
 }

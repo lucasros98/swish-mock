@@ -1,5 +1,5 @@
 {
-  "name": "@lucasros98/swish-mock",
+  "name": "swish-mock",
   "version": "0.1.0",
   "description": "Drop-in mock server for the Swedish Swish Merchant API. Runs locally with no certificates, supports configurable scenarios via phone-number suffix (matching MSS), and is suitable for CI and local development.",
   "keywords": [
@@ -20,7 +20,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc",
@@ -66,5 +67,6 @@
   "bugs": {
     "url": "https://github.com/lucasros98/swish-mock/issues"
   },
-  "homepage": "https://github.com/lucasros98/swish-mock#readme"
+  "homepage": "https://github.com/lucasros98/swish-mock#readme",
+  "funding": "https://www.fiive.se/"
 }

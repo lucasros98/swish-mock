@@ -1,4 +1,4 @@
-# @lucasros98/swish-mock
+# swish-mock
 
 [![CI](https://github.com/lucasros98/swish-mock/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasros98/swish-mock/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -14,8 +14,6 @@ Tested against [`swish-merchant`](https://www.npmjs.com/package/swish-merchant)
 repo run a real `Swish` instance against the mock and assert a full create →
 poll → terminal-state → callback flow.
 
-> Sibling project: [`@lucasros98/bankid-mock`](https://github.com/lucasros98/bankid-mock).
-
 ## Why
 
 Swish has an official simulator (MSS), but it requires:
@@ -30,7 +28,7 @@ and lets you assert callback contents without an HTTP listener.
 ## Install
 
 ```bash
-npm install --save-dev @lucasros98/swish-mock
+npm install --save-dev swish-mock
 ```
 
 ## Quickstart — CLI
@@ -63,7 +61,7 @@ Invalid values exit with a clear error rather than crashing on `NaN`.
 ## Quickstart — programmatic
 
 ```ts
-import { createMockServer } from "@lucasros98/swish-mock";
+import { createMockServer } from "swish-mock";
 
 const captured: unknown[] = [];
 
@@ -196,7 +194,7 @@ flow including callback assertions.
 ## Use in tests
 
 ```ts
-import { createMockServer } from "@lucasros98/swish-mock";
+import { createMockServer } from "swish-mock";
 import request from "supertest";
 
 const { app, flush, store } = createMockServer({ resolveDelayMs: 60_000 });
@@ -234,7 +232,8 @@ jobs:
   `cert`/`key` in your client when pointing at the mock.
 - **No QR image rendering** — the `PaymentRequestToken` header is
   returned; bring your own QR library if you need to render it.
-- **No refunds endpoint yet** — planned for v0.2.
+- **No refunds endpoint** — only the three core paymentrequest endpoints
+  are mocked.
 - **No persistence** — payments live in memory and are wiped on process
   exit.
 - **No real callback retries** — same as real Swish.
