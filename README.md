@@ -9,6 +9,11 @@ with no certificates, drives outcomes from the payer phone number (matching
 the MSS convention), fires real callbacks, and is suitable for CI and local
 development.
 
+Tested against [`swish-merchant`](https://www.npmjs.com/package/swish-merchant)
+(the published Swish Merchant client on npm) — the integration tests in this
+repo run a real `Swish` instance against the mock and assert a full create →
+poll → terminal-state → callback flow.
+
 > Sibling project: [`@lucasros98/bankid-mock`](https://github.com/lucasros98/bankid-mock).
 
 ## Why
@@ -156,6 +161,37 @@ Content-Type: application/json
 ```
 
 Only valid while the payment is `CREATED`.
+
+## Use with `swish-merchant`
+
+Point the published Swish Merchant client at the mock by overriding `url`
+and dropping its `httpsAgent`:
+
+```ts
+const Swish = require("swish-merchant");
+
+// `cert`/`key` strings ≥ 1264 chars are passed through inline (the client
+// otherwise treats them as filesystem paths).
+const DUMMY = "x".repeat(1300);
+
+const client = new Swish({
+  alias: "1231181189",
+  paymentRequestCallback: "https://merchant.example/cb",
+  cert: DUMMY,
+  key: DUMMY,
+});
+client.url = "http://127.0.0.1:8586";
+client.httpsAgent = undefined; // node-fetch otherwise honors the dummy agent
+
+const created = await client.createPaymentRequest({
+  phoneNumber: "46701112230", // ends in 0 → paid
+  amount: 100,
+  message: "Order 42",
+});
+```
+
+See [`tests/integration.test.ts`](tests/integration.test.ts) for the full
+flow including callback assertions.
 
 ## Use in tests
 
