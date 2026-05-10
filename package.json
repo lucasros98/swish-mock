@@ -1,0 +1,69 @@
+{
+  "name": "@lucasros98/swish-mock",
+  "version": "0.1.0",
+  "description": "Drop-in mock server for the Swedish Swish Merchant API. Runs locally with no certificates, supports configurable scenarios via phone-number suffix (matching MSS), and is suitable for CI and local development.",
+  "keywords": [
+    "swish",
+    "mock",
+    "test",
+    "swedish",
+    "payments",
+    "merchant",
+    "ci",
+    "fixture"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "swish-mock": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/cli.ts",
+    "start": "node dist/cli.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.10",
+    "@types/supertest": "^6.0.2",
+    "eslint": "^9.39.4",
+    "prettier": "^3.2.4",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8.59.2",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "overrides": {
+    "rollup": "^4.40.0"
+  },
+  "license": "MIT",
+  "author": "Lucas Rosvall <lucasrosvall@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucasros98/swish-mock.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lucasros98/swish-mock/issues"
+  },
+  "homepage": "https://github.com/lucasros98/swish-mock#readme"
+}
